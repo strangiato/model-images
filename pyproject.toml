@@ -1,0 +1,19 @@
+[project]
+name = "model-images"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "strangiato", email = "trevorroyer@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "huggingface-hub>=2.7.0",
+]
+
+[project.scripts]
+model-images = "model_images:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
