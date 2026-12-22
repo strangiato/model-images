@@ -3,11 +3,10 @@
 # Files land at the root of the image. No Docker/Podman daemon is needed.
 #
 # Usage:
-#   ./build-model-oci.sh registry.example.com/models/gemma-4-26b-a4b-it:fp8
-#   OCI_LAYOUT=1 ./build-model-oci.sh ./oci-layout:fp8     # local test, no registry
+#   ./build-model-oci.sh RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic quay.io/trevorroyer/model-images:gemma-4-26b-a4b-it-fp8-dynamic
+#   OCI_LAYOUT=1 ./build-model-oci.sh RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic ./oci-layout:fp8     # local test, no registry
 #
 # Environment:
-#   MODEL_ID     HF repo (default: RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic)
 #   REVISION     branch, tag or commit (default: main; resolved to a commit)
 #   WORKDIR      scratch space (default: ./work)
 #   ARCH         image platform architecture (default: amd64)
@@ -18,10 +17,9 @@ set -euo pipefail
 die() { echo "error: $*" >&2; exit 1; }
 log() { echo "==> $*" >&2; }
 
-TARGET="${1:-}"
-[[ -n "$TARGET" ]] || die "usage: $0 <registry/repository:tag>"
-
-MODEL_ID="${MODEL_ID:-meta-llama/Llama-3.2-1B-Instruct}"
+MODEL_ID="${1:-}"
+TARGET="${2:-}"
+[[ -n "$MODEL_ID" && -n "$TARGET" ]] || die "usage: $0 <model-id> <registry/repository:tag>"
 REVISION="${REVISION:-main}"
 WORKDIR="${WORKDIR:-./work}"
 ARCH="${ARCH:-amd64}"
